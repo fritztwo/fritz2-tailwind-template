@@ -1,9 +1,10 @@
 [versions]
-kotlin = "2.2.20"
-fritz2 = "1.0-RC21"
-tailwind = "4.2.0"
-postcss = "8.5.6"
-postcss-loader = "8.2.0"
+kotlin = "2.4.21"
+ksp = "2.3.15"
+fritz2 = "1.0-RC22"
+tailwind = "4.3.5"
+postcss = "8.5.35"
+postcss-loader = "8.2.2"
 
 [libraries]
 fritz2-core = { module = "dev.fritz2:core", version.ref = "fritz2" }
@@ -18,4 +19,4 @@ postcss-loader = { group = "npm", name = "postcss-loader", version.ref = "postcs
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
-google-ksp = { id = "com.google.devtools.ksp", version = "2.2.20-2.0.4" }
+google-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

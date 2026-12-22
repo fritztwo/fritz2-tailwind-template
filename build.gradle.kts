@@ -1,7 +1,5 @@
-import com.google.devtools.ksp.gradle.KspTaskMetadata
 import org.jetbrains.kotlin.gradle.plugin.KotlinDependencyHandler
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
-import kotlin.jvm.java
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -19,7 +17,7 @@ repositories {
 kotlin {
     jvm()
 
-    js(IR) {
+    js {
         browser {
             commonWebpackConfig {
                 cssSupport {
@@ -58,7 +56,8 @@ dependencies {
     kspCommonMainMetadata(libs.fritz2.lenses)
 }
 
-project.tasks.withType(KotlinCompilationTask::class.java).configureEach {
+// all compilations and KSP tasks need the generated lenses of `commonMain`
+project.tasks.matching { it is KotlinCompilationTask<*> || it.name.startsWith("ksp") }.configureEach {
     if (name != "kspCommonMainKotlinMetadata") {
         dependsOn("kspCommonMainKotlinMetadata")
     }
